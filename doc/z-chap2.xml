@@ -4,8 +4,8 @@
     Words accepted by transducers and word operations
   </Heading>
 
-  In this chapter we decribe the words that are accepted by an &aaa; transducer,
-  as well as operations that can be performed to them.
+  In this chapter we describe the words that are accepted by an &aaa; transducer,
+  as well as operations that can be performed on them.
 
   <!--**********************************************************************-->
   <!--**********************************************************************-->
