@@ -30,11 +30,11 @@
     <C>inputletter</C> is read from state <C>currentstate</C>;
     where <C>currentstate</C> and <C>inputletter</C> are as before.
     The words that the transducer outputs can be input as either a dense list
-    or a periodic list (we use the peiodic lists from the fr package, see
+    or a periodic list (we use the periodic lists from the fr package, see
     https://gap-packages.github.io/fr/doc/chap11.html#X816865747DD51C11
     for more information on periodic lists).
     A transducer which can write an infinite periodic list upon reading a 
-    a letter must transition to a state from which only the the empty word
+    letter must transition to a state from which only the empty word
     can be written.
 
     <Example><![CDATA[
@@ -202,7 +202,7 @@ true
       h_{m, n} from the Cantor space of infinite words over the alphabet of
       size <A>m</A> to the Cantor space of infinite words over the alphabet
       of size <A>n</A>.
-      These homeomorphisms have the property that the composit of h_{a, b}
+      These homeomorphisms have the property that the composite of h_{a, b}
       with h_{b, c} is equal to h_{a, c} for all a, b, and c.
      <Alt Only="LaTeX">\\  </Alt>
 

@@ -4,7 +4,7 @@
     GNSTransducer operations
   </Heading>
 
-  In this chapter we decribe the methods that are available in the &aaa; package
+  In this chapter we describe the methods that are available in the &aaa; package
   to perform operations on &aaa; transducers. These methods are implementations
   of the algorithms introduced in <Cite Key="GNS"/>.
 
@@ -16,7 +16,7 @@
 	  <Heading>ShortCommands</Heading>
         
           Purely for the purposes of reduced typing, the symbols <C>*</C> and
-          <C>^</C> can be used following ways:
+          <C>^</C> can be used in the following ways:
            <Alt Only="LaTeX">\\  </Alt>
            For transducers <A>A</A> and <A>B</A>, where the output alphabet of
            <A>A</A> agrees with the input alphabet of <A>B</A>, the command

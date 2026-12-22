@@ -57,7 +57,7 @@ gap> GNSTransducerFunction(g, w, 1)[1];
     transducers <A>T</A> and <A>P</A>. The product command can also be
     run with *.
 
-    Moreover, if n is an integer, then the <A>T</A>^n returns the product of
+    Moreover, if n is an integer, then <A>T</A>^n returns the product of
     <A>T</A> with itself <A>n</A> times (n may only be negative if <A>T</A> is
     invertible). If <A>T</A> is invertible, then the product 
     <A>T</A>^-1*<A>P</A>*<A>T</A> can be input as <A>P</A>^<A>T</A>.
@@ -148,7 +148,7 @@ gap> GNSTransducerFunction(p, [2], 2)[1];
   <Description>
     For a transducer <A>T</A>, the operation
     <C>RemoveInaccessibleStates(<A>T</A>)</C> returns the transducer that is
-    obtained by removing the states that are not accesssible from state 1.
+    obtained by removing the states that are not accessible from state 1.
     <Example><![CDATA[
 gap> f := GNSTransducer(3, 3, [[1, 1, 2], [1, 3, 2], [1, 1, 2]], [[[2], [0], [1]],
 >                      [[0, 0], [], [1]], [[0, 2], [2], [0, 1]]]);
@@ -228,8 +228,8 @@ gap> TransitionFunction(M);
     <C>CopyGNSTransducerWithInitialState(<A>T, m</A>)</C> returns the transducer
     that is obtained by relabeling the states of <A>T</A> such that state
     <A>m</A> becomes state 1, but is otherwise equivalent to <A>T</A>.
-    More specifically, the states 1, 2, ..., m are permuteded cyclically (so
-    the the order of the states other than m is preserved).
+    More specifically, the states 1, 2, ..., m are permuted cyclically (so
+    the order of the states other than m is preserved).
     <Example><![CDATA[
 gap> f := GNSTransducer(3, 3, [[1, 1, 2], [1, 3, 2], [1, 1, 2]], [[[2], [0], [1]],
 >                      [[0, 0], [], [1]], [[0, 2], [2], [0, 1]]]);;
@@ -274,7 +274,7 @@ true
   <Oper Name = "GNSTransducerConstantStateOutputs" Arg = "T"/>
   <Returns>A list.</Returns>
   <Description>
-    A state of a trasducer is called constant if it induces a constant map 
+    A state of a transducer is called constant if it induces a constant map 
     from the space of infinite words in its input alphabet to the space of
     infinite words in its output alphabet.
 
@@ -400,11 +400,11 @@ false
     A non-degenerate transducer <A>T</A> is called "minimal" if it satisfies the following
     three properties:
      <Alt Only="LaTeX">\\  </Alt>
-    1. Every state of <A>T</A> can be reached from the inital state of <A>T</A>(that is from state 1). 
+    1. Every state of <A>T</A> can be reached from the initial state of <A>T</A>(that is from state 1). 
      <Alt Only="LaTeX">\\  </Alt>
     2. If w is a word in the input alphabet of <A>T</A> and s is a state of <A>T</A>, then
     the word written when w is read from state s is equal to the longest common prefix of the infinite
-    words which can be wriiten (from the state s) by reading an infinite word with prefix w.
+    words which can be written (from the state s) by reading an infinite word with prefix w.
      <Alt Only="LaTeX">\\  </Alt> 
     3. All the states of <A>T</A> define different maps from the space of infinite words in the input alphabet
     of <A>T</A> to the space of infinite words in the output alphabet of <A>T</A>.
@@ -415,7 +415,7 @@ false
      <Alt Only="LaTeX">\\  </Alt>
     Caveat: Using the standard definitions outside this package, it is possible to have a minimal transducer which can write an infinite but 
     eventually periodic word by reading a finite word. 
-    As the tranducers in this package don't allow this, we accomodate
+    As the transducers in this package don't allow this, we accommodate
     for these cases (breaking the second condition above) by having the transducer write the non-periodic part of the 
     infinite words and then transitioning to a state which always transitions to itself and writes the periodic part
     of the infinite word when any letter is read.
@@ -452,7 +452,7 @@ false
   <Returns><C>true</C> or <C>false</C>.</Returns>
   <Description>
     A transducer is said to be "degenerate" if there is an infinite word in the
-    input alphaber which can be read from its initial state (state 1) such that
+    input alphabet which can be read from its initial state (state 1) such that
     the resulting output is finite.
     For a transducer <A>T</A>, the attribute
     <C>IsDegenerateGNSTransducer(<A>T</A>)</C> returns <C>true</C> if <A>T</A> is
@@ -684,8 +684,8 @@ gap> GNSTransducerOrder(T);
 	  A transducer <A>T</A> is said to be synchronizing if there is a
 	  non-negative integer k such that: for all words w in the input 
 	  alphabet of <A>T</A> and all states q of <A>T</A>, the state reached
-	  when w is read from q is dependant only on the last k letters of w
-	  (the reached state is independant of q and the other letters of w).
+	  when w is read from q is dependent only on the last k letters of w
+	  (the reached state is independent of q and the other letters of w).
 	  <Example><![CDATA[
 gap> T := GNSTransducer(2, 2, [[1, 2], [1, 3], [1, 3]], [[[1, 0], []], [[0],
 > [1, 1]], [[0], [1]]]);;
@@ -713,15 +713,15 @@ false
   <Description>
 	  For a synchronizing transducer <A>T</A>, the operation 
 	  <C>GNSTransducerSynchronizingLength(<A>T</A>)</C> returns the 
-	  synchronzing length of <A>T</A>. If <A>T</A> is not sychronizing,
+	  synchronizing length of <A>T</A>. If <A>T</A> is not synchronizing,
 	  then the operation instead returns infinity.	  
 	
 	  A transducer <A>T</A> is said to be synchronizing if there is a
 	  non-negative integer k such that: for all words w in the input 
 	  alphabet of <A>T</A> and all states q of <A>T</A>, the state reached
-	  when w is read from q is dependant only on the last k letters of w
-	  (the reached state is independant of q and the other letters of w).
-	  This minmum such k is called the synchronizing length of <A>T</A>. 
+	  when w is read from q is dependent only on the last k letters of w
+	  (the reached state is independent of q and the other letters of w).
+	  This minimum such k is called the synchronizing length of <A>T</A>. 
 <Example><![CDATA[
 gap> T := IdentityGNSTransducer(4);;
 gap> GNSTransducerSynchronizingLength(T);
